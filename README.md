@@ -89,12 +89,15 @@ git clone <your-repo-url>
 cd serverless-ai-resume-builder
 ```
 
-### 2. Enable AWS Bedrock
+### 2. Configure AWS
 
-1. Go to AWS Console → Bedrock
-2. Navigate to "Model access"
-3. Request access to **Claude 3 Haiku**
-4. Wait for approval (~2 minutes)
+Ensure your AWS CLI is configured:
+```bash
+aws configure
+# Enter your Access Key ID, Secret Key, region (us-east-1), and format (json)
+```
+
+**Note:** AWS has all foundational models enabled by default. Anthropic Claude models may require submitting use case details via a form on first invocation (AWS will prompt automatically with the form to fill out).
 
 ### 3. Deploy
 
@@ -174,39 +177,7 @@ This will:
 - Destroy all Terraform resources
 - Clean up local files
 
-## 📁 Project Structure
-
-```
-ai-resume-builder/
-├── terraform/                 # Infrastructure as Code
-│   ├── main.tf               # Main Terraform config
-│   ├── lambda.tf             # Lambda functions
-│   ├── api_gateway.tf        # API Gateway setup
-│   ├── s3_cloudfront.tf      # Frontend hosting
-│   ├── iam.tf                # IAM roles & policies
-│   └── dynamodb.tf           # Database
-│
-├── lambda/                    # Backend functions
-│   ├── generate_resume.py    # AI resume generation
-│   ├── analyze_ats.py        # ATS analysis
-│   └── optimize_resume.py    # Resume optimization
-│
-├── frontend/                  # React application
-│   ├── src/
-│   │   ├── App.js            # Main app component
-│   │   ├── App.css           # Styling
-│   │   └── components/       # React components
-│   │       ├── ResumeForm.js
-│   │       ├── ResumePreview.js
-│   │       └── ATSAnalysis.js
-│   └── package.json
-│
-├── deploy.sh                 # Deployment script
-├── destroy.sh                # Cleanup script
-└── README.md                 # This file
-```
-
-## 🔧 Configuration
+##  Configuration
 
 ### Changing AWS Region
 
@@ -229,62 +200,9 @@ Available models:
 - `claude-3-sonnet-20240229` (Balanced)
 - `claude-3-opus-20240229` (Most capable)
 
-## 🎥 Demo for Portfolio
-
-### Recording Tips
-
-1. **Prepare sample data** beforehand to avoid typing on camera
-2. **Show the workflow**:
-   - Form filling → Generate → Preview → Analyze → Download
-3. **Highlight ATS score** improvements
-4. **Show PDF download** functionality
-5. **Mention cost efficiency** in voiceover
-
-### Screenshot Locations
-
-- Landing page with form
-- Generated resume preview
-- ATS analysis dashboard with scores
-- Architecture diagram (see above)
-
-## 🤝 Contributing
-
-Feel free to fork and customize! Some ideas:
-- Add more resume templates
-- Integrate with job boards
-- Add cover letter generation
-- Multi-language support
-
-## 📝 License
-
-MIT License - Feel free to use this for your portfolio!
-
-## 🙋 FAQ
-
-**Q: Do I need to request Bedrock access?**  
-A: Yes, go to AWS Console → Bedrock → Model access and request Claude 3 Haiku.
-
-**Q: Can I use this for free?**  
-A: AWS free tier covers most costs. You'll pay ~$2-6 for Bedrock usage during testing.
-
-**Q: How do I update the Lambda code?**  
-A: Edit the Python files, then run `./deploy.sh` again.
-
-**Q: Can I add authentication?**  
-A: Yes! Add AWS Cognito or implement API key authentication in API Gateway.
-
-**Q: Is my data stored?**  
-A: Optional. DynamoDB storage has 30-day TTL. Disable by removing `saveToDb` flag.
-
-## 🌟 Star This Repo!
+## � Star This Repo!
 
 If you found this helpful, please give it a star! It helps others discover the project.
-
-## 📧 Contact
-
-- LinkedIn: [Your LinkedIn]
-- GitHub: [Your GitHub]
-- Email: [Your Email]
 
 ---
 
