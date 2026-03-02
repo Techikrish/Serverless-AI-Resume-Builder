@@ -206,4 +206,3 @@ If you found this helpful, please give it a star! It helps others discover the p
 
 ---
 
-**Built with ❤️ using AWS Serverless & AI**
